@@ -89,9 +89,9 @@
     private List<ForecastColumn> OverviewColumns =>
     [
         .. (showIncome || !HasDetails ? new[] { new ForecastColumn("Total income", y => ForecastBreakdown.TotalIncome(y)) } : []),
+        new ForecastColumn("Total Transfers", y => y.Transfers.Where(t => t.Reason != TransferReason.ExternalIncome).Sum(t => t.Amount)),
         .. (showExpenses || !HasDetails ? new[] { new ForecastColumn("Total expenses", y => y.TotalExpenses) } : []),
-        .. (showTaxes || !HasDetails ? new[] { new ForecastColumn("Taxes", y => y.TaxExpense) } : []),
-        .. (showTransfers ? new[] { new ForecastColumn("Transfers", y => y.Transfers.Where(t => t.Reason != TransferReason.ExternalIncome).Sum(t => t.Amount)) } : []),
+        .. (showTaxes || !HasDetails ? new[] { new ForecastColumn("Total Taxes", y => y.TaxExpense) } : []),
         .. (!HasDetails ? new[] { new ForecastColumn("Ending balance", y => y.EndingBalance) } : [])
     ];
     private static string FrozenOffset(int index) => $"left:calc(var(--year-width) + {index} * var(--total-width))";
